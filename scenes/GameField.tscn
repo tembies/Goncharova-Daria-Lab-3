@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://byu0bjyi0hsbh"]
+
+[ext_resource type="PackedScene" path="res://scenes/Core.tscn" id="Core"]
+[ext_resource type="PackedScene" path="res://scenes/Crawler.tscn" id="Crawler"]
+[ext_resource type="PackedScene" path="res://scenes/EnemyTower.tscn" id="EnemyTower"]
+[ext_resource type="Script" uid="uid://1j2vsqpcjx6l" path="res://components/GameManager.cs" id="GameManager"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="Player"]
+[ext_resource type="PackedScene" path="res://scenes/Tower.tscn" id="Tower"]
+
+[sub_resource type="StandardMaterial3D" id="R0"]
+albedo_color = Color(0.065, 0.13, 0.2, 1)
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="R1"]
+material = SubResource("R0")
+size = Vector3(20, 0.2, 20)
+
+[node name="GameField" type="Node3D" unique_id=306352191]
+script = ExtResource("GameManager")
+
+[node name="Field" type="MeshInstance3D" parent="." unique_id=337478302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.66, 0)
+mesh = SubResource("R1")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=304585486]
+transform = Transform3D(1, 0, 0, 0, 0.29827547, 0.9544798, 0, -0.9544798, 0.29827547, 0, 32, 10)
+projection = 1
+current = true
+size = 23.5
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=506292103]
+transform = Transform3D(0.8253356, 0.5032136, -0.2561196, 0, 0.4535961, 0.8912074, 0.5646425, -0.7355452, 0.374369, 0, 0, 0)
+light_energy = 1.45
+shadow_enabled = true
+
+[node name="Fill" type="DirectionalLight3D" parent="." unique_id=923513759]
+transform = Transform3D(-0.8011436, -0.26031473, 0.5388925, 0, 0.90044713, 0.43496552, -0.5984721, 0.34846982, -0.72138745, 0, 0, 0)
+light_energy = 0.65
+
+[node name="Core" parent="." unique_id=8276470 instance=ExtResource("Core")]
+
+[node name="Player" parent="." unique_id=965999082 instance=ExtResource("Player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="Tower" parent="." unique_id=476279575 instance=ExtResource("Tower")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -1)
+
+[node name="Crawler" parent="." unique_id=478104587 instance=ExtResource("Crawler")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 3)
+
+[node name="Crawler4" parent="." unique_id=1736974668 instance=ExtResource("Crawler")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -9.079922)
+
+[node name="Crawler3" parent="." unique_id=1660127681 instance=ExtResource("Crawler")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 8.17624)
+
+[node name="EnemyTower" parent="." unique_id=2105679524 instance=ExtResource("EnemyTower")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -4)
+
+[node name="EnemyTower4" parent="." unique_id=683932373 instance=ExtResource("EnemyTower")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.340996, 0, 6.178812)
+
+[node name="EnemyTower3" parent="." unique_id=385164980 instance=ExtResource("EnemyTower")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 7.728058)
+
+[node name="Crawler2" parent="." unique_id=1939211350 instance=ExtResource("Crawler")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 8)
+
+[node name="EnemyTower2" parent="." unique_id=446842601 instance=ExtResource("EnemyTower")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -8)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=2025581638]
+
+[node name="Metal" type="Label" parent="HUD" unique_id=153841469]
+offset_top = 10.0
+offset_right = 1280.0
+offset_bottom = 50.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="Message" type="Label" parent="HUD" unique_id=1827408674]
+offset_top = 670.0
+offset_right = 1280.0
+offset_bottom = 710.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1

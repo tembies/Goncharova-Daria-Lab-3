@@ -1,0 +1,22 @@
+config_version=5
+
+[application]
+
+config/name="3d top-down tower def (lab 3)"
+run/main_scene="res://scenes/GameField.tscn"
+config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[dotnet]
+
+project/assembly_name="Lab3"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.025, 0.05, 0.09, 1)

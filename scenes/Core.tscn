@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/HealthComponent.cs" id="HealthComponent"]
+
+[sub_resource type="SphereShape3D" id="R0"]
+radius = 0.55
+
+[sub_resource type="StandardMaterial3D" id="R1"]
+albedo_color = Color(0.12,0.42,1, 1)
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="R2"]
+material = SubResource("R1")
+size = Vector3(0.93,0.93,0.93)
+
+[sub_resource type="StandardMaterial3D" id="R3"]
+albedo_color = Color(0.9,1,1, 1)
+roughness = 0.55
+
+[sub_resource type="TorusMesh" id="R4"]
+material = SubResource("R3")
+inner_radius = 0.72
+outer_radius = 0.83
+
+[node name="Core" type="CharacterBody3D" groups=["Unit", "Ally", "Core"]]
+collision_layer = 1
+collision_mask = 3
+motion_mode = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("R0")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("HealthComponent")
+MaxHealth = 300
+Reward = 0
+
+[node name="Crystal" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+mesh = SubResource("R2")
+rotation = Vector3(0.78,0.45,0.61)
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+mesh = SubResource("R4")
+

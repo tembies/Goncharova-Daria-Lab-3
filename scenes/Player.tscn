@@ -1,0 +1,175 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/Player.cs" id="Player"]
+
+[ext_resource type="Script" path="res://components/HealthComponent.cs" id="HealthComponent"]
+
+[ext_resource type="PackedScene" path="res://scenes/Tower.tscn" id="Tower"]
+
+[ext_resource type="PackedScene" path="res://scenes/FrostTower.tscn" id="FrostTower"]
+
+[ext_resource type="PackedScene" path="res://scenes/PulseTower.tscn" id="PulseTower"]
+
+[ext_resource type="Script" path="res://components/BuildComponent.cs" id="BuildComponent"]
+
+[ext_resource type="PackedScene" path="res://scenes/Bullet.tscn" id="Bullet"]
+
+[ext_resource type="Script" path="res://components/ShootComponent.cs" id="ShootComponent"]
+
+[sub_resource type="SphereShape3D" id="R0"]
+radius = 0.48
+
+[sub_resource type="StandardMaterial3D" id="R1"]
+albedo_color = Color(0.06,0.85,0.38, 1)
+roughness = 0.55
+
+[sub_resource type="CapsuleMesh" id="R2"]
+material = SubResource("R1")
+radius = 0.45
+height = 1.1
+
+[sub_resource type="StandardMaterial3D" id="R3"]
+albedo_color = Color(0.9,1,1, 1)
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="R4"]
+material = SubResource("R3")
+size = Vector3(0.56,0.16,0.32)
+
+[sub_resource type="StandardMaterial3D" id="R5"]
+albedo_color = Color(0.06,0.85,0.38, 1)
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="R6"]
+material = SubResource("R5")
+size = Vector3(0.22,0.25,0.95)
+
+[sub_resource type="StandardMaterial3D" id="R7"]
+transparency = 1
+albedo_color = Color(0.15,1,0.45,0.5)
+
+[sub_resource type="CylinderMesh" id="R8"]
+material = SubResource("R7")
+top_radius = 0.112
+height = 1.0625
+
+[sub_resource type="BoxMesh" id="R9"]
+material = SubResource("R7")
+size = Vector3(0.2,0.2,0.8)
+
+[sub_resource type="CylinderMesh" id="R10"]
+material = SubResource("R7")
+top_radius = 0.112
+height = 1.0625
+
+[sub_resource type="BoxMesh" id="R11"]
+material = SubResource("R7")
+size = Vector3(0.2,0.2,0.8)
+
+[sub_resource type="BoxMesh" id="R12"]
+material = SubResource("R7")
+size = Vector3(0.14,1,0.48)
+
+[sub_resource type="BoxMesh" id="R13"]
+material = SubResource("R7")
+size = Vector3(0.14,1,0.48)
+
+[sub_resource type="CylinderMesh" id="R14"]
+material = SubResource("R7")
+top_radius = 0.112
+height = 1.0625
+
+[sub_resource type="BoxMesh" id="R15"]
+material = SubResource("R7")
+size = Vector3(0.2,0.2,0.8)
+
+[sub_resource type="TorusMesh" id="R16"]
+material = SubResource("R7")
+inner_radius = 0.42
+outer_radius = 0.66
+
+[node name="Player" type="CharacterBody3D" groups=["Unit", "Ally", "Player"]]
+script = ExtResource("Player")
+collision_layer = 1
+collision_mask = 3
+motion_mode = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("R0")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("HealthComponent")
+MaxHealth = 150
+Reward = 0
+
+[node name="Suit" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+mesh = SubResource("R2")
+
+
+[node name="Visor" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.32, -0.25)
+mesh = SubResource("R4")
+
+
+[node name="BuildComponent" type="Node" parent="."]
+script = ExtResource("BuildComponent")
+Types = Array[PackedScene]([ExtResource("Tower"), ExtResource("FrostTower"), ExtResource("PulseTower")])
+
+[node name="ShootComponent" type="Node3D" parent="."]
+script = ExtResource("ShootComponent")
+BulletScene = ExtResource("Bullet")
+FireRate = 4
+
+[node name="Barrel" type="MeshInstance3D" parent="ShootComponent"]
+position = Vector3(0, 0.14, -0.41)
+mesh = SubResource("R6")
+
+
+[node name="Ghost" type="Node3D" parent="."]
+visible = false
+
+[node name="Normal" type="Node3D" parent="Ghost"]
+
+
+[node name="Body" type="MeshInstance3D" parent="Ghost/Normal"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("R8")
+
+[node name="Gun" type="MeshInstance3D" parent="Ghost/Normal"]
+position = Vector3(0, 0.15, -0.55)
+mesh = SubResource("R9")
+
+[node name="Freeze" type="Node3D" parent="Ghost"]
+visible = false
+
+[node name="Body" type="MeshInstance3D" parent="Ghost/Freeze"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("R10")
+
+[node name="Gun" type="MeshInstance3D" parent="Ghost/Freeze"]
+position = Vector3(0, 0.15, -0.55)
+mesh = SubResource("R11")
+
+[node name="Fin0" type="MeshInstance3D" parent="Ghost/Freeze"]
+position = Vector3(-0.48, 0, 0)
+mesh = SubResource("R12")
+
+[node name="Fin1" type="MeshInstance3D" parent="Ghost/Freeze"]
+position = Vector3(0.48, 0, 0)
+mesh = SubResource("R13")
+
+[node name="Weaken" type="Node3D" parent="Ghost"]
+visible = false
+
+[node name="Body" type="MeshInstance3D" parent="Ghost/Weaken"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("R14")
+
+[node name="Gun" type="MeshInstance3D" parent="Ghost/Weaken"]
+position = Vector3(0, 0.15, -0.55)
+mesh = SubResource("R15")
+
+[node name="Ring" type="MeshInstance3D" parent="Ghost/Weaken"]
+position = Vector3(0, 0.28, 0)
+mesh = SubResource("R16")

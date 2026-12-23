@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/Bullet.cs" id="Bullet"]
+
+[ext_resource type="Script" path="res://components/DamagingComponent.cs" id="DamagingComponent"]
+
+[sub_resource type="StandardMaterial3D" id="R0"]
+albedo_color = Color(1,0.085,0.12, 1)
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="R1"]
+material = SubResource("R0")
+size = Vector3(0.16,0.16,0.4)
+
+[sub_resource type="SphereShape3D" id="R2"]
+radius = 0.17
+
+[node name="BulletEnemy" type="Node3D" groups=["Bullet", "EnemyBullet"]]
+script = ExtResource("Bullet")
+Speed = 11
+
+[node name="Tracer" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+mesh = SubResource("R1")
+
+
+[node name="DamagingComponent" type="Area3D" parent="."]
+script = ExtResource("DamagingComponent")
+collision_layer = 0
+collision_mask = 1
+Damage = 12
+TargetGroups = PackedStringArray("Ally")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DamagingComponent"]
+shape = SubResource("R2")

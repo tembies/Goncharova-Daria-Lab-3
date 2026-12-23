@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/Tower.cs" id="Tower"]
+
+[ext_resource type="Script" path="res://components/HealthComponent.cs" id="HealthComponent"]
+
+[ext_resource type="PackedScene" path="res://scenes/Bullet.tscn" id="Bullet"]
+
+[ext_resource type="Script" path="res://components/ShootComponent.cs" id="ShootComponent"]
+
+[ext_resource type="Script" path="res://components/VisibilityComponent.cs" id="VisibilityComponent"]
+
+[sub_resource type="SphereShape3D" id="R0"]
+radius = 0.48
+
+[sub_resource type="StandardMaterial3D" id="R1"]
+albedo_color = Color(0.06,0.85,0.38, 1)
+roughness = 0.55
+
+[sub_resource type="CylinderMesh" id="R2"]
+material = SubResource("R1")
+top_radius = 0.112
+height = 1.0625
+
+[sub_resource type="StandardMaterial3D" id="R3"]
+albedo_color = Color(0.06,0.85,0.38, 1)
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="R4"]
+material = SubResource("R3")
+size = Vector3(1,0.15,1)
+
+[sub_resource type="StandardMaterial3D" id="R5"]
+albedo_color = Color(0.06,0.85,0.38, 1)
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="R6"]
+material = SubResource("R5")
+size = Vector3(0.22,0.25,0.95)
+
+[sub_resource type="SphereShape3D" id="R7"]
+radius = 5.54
+
+[node name="Tower" type="CharacterBody3D" groups=["Unit", "Ally", "Tower"]]
+script = ExtResource("Tower")
+collision_layer = 1
+collision_mask = 3
+motion_mode = 1
+Cost = 30
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("R0")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("HealthComponent")
+MaxHealth = 120
+Reward = 12
+
+[node name="Hull" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.08, 0)
+mesh = SubResource("R2")
+
+
+[node name="Base" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.46, 0)
+mesh = SubResource("R4")
+
+
+[node name="ShootComponent" type="Node3D" parent="."]
+script = ExtResource("ShootComponent")
+BulletScene = ExtResource("Bullet")
+FireRate = 2
+
+[node name="Barrel" type="MeshInstance3D" parent="ShootComponent"]
+position = Vector3(0, 0.14, -0.41)
+mesh = SubResource("R6")
+
+
+[node name="VisibilityComponent" type="Area3D" parent="."]
+script = ExtResource("VisibilityComponent")
+collision_layer = 0
+collision_mask = 2
+TargetGroup = "Enemy"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisibilityComponent"]
+shape = SubResource("R7")
